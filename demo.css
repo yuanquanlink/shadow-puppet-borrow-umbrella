@@ -1,0 +1,69 @@
+:root {
+  color-scheme: light;
+  --ink: #26382f;
+  --muted: #565e50;
+  --paper: #f4efdf;
+  --line: #d6c8ac;
+  --red: #963d2a;
+  background: #e8e0ce;
+  color: var(--ink);
+}
+
+body { background: radial-gradient(ellipse at 18% 0%, #faf4e7, transparent 64%); }
+.demo { max-width: 1370px; margin: auto; padding: 38px clamp(18px, 5vw, 76px) 50px; }
+.masthead { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 26px; }
+.eyebrow { font-size: 14px; letter-spacing: .18em; margin: 0 0 2px; }
+.masthead h1 { color: var(--ink); font-size: clamp(52px, 7vw, 84px); line-height: 1.08; letter-spacing: .09em; }
+.mode { display: flex; align-items: center; gap: 8px; color: var(--muted); border: 1px solid var(--line); padding: 7px 12px; font-size: 13px; border-radius: 100px; margin: 0 0 6px; white-space: nowrap; }
+.mode span { width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(310px, 350px); gap: 26px; align-items: start; }
+.theatre { background: #393429; padding: 12px 15px 17px; box-shadow: 0 13px 26px #47371d2a; }
+.stage-caption { font-size: clamp(14px, 1.6vw, 20px); }
+.credit { margin: 12px 0 0; color: var(--muted); font-size: 12px; letter-spacing: .04em; }
+.desk { border: 1px solid var(--line); background: var(--paper); min-width: 0; padding: 23px; border-radius: 5px; }
+.desk-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.desk h2 { margin: 0; font: 400 29px/1.2 STKaiti, KaiTi, serif; }
+.desk button { flex: initial; }
+.reset { color: var(--ink); border-color: var(--line); min-height: 40px; padding: 6px 14px; }
+.reset:hover:enabled { background: #e8e1ce; border-color: #a69c7f; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); list-style: none; padding: 0; margin: 20px 0 16px; gap: 6px; font-size: 13px; }
+.steps li { color: var(--muted); border-top: 2px solid var(--line); padding-top: 7px; }
+.steps [aria-current] { color: var(--red); border-color: var(--red); font-weight: 650; }
+.steps .complete { color: var(--ink); border-color: #6c7b65; }
+#prompt { min-height: 3em; font: 400 19px/1.5 "Microsoft YaHei", sans-serif; letter-spacing: 0; }
+.board { margin: 8px 0 13px; padding: 10px 12px 8px; border: 1px solid var(--line); background: #eae1c9; border-radius: 4px; }
+.board-labels { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); padding-inline: 3px; }
+.rail { position: relative; margin-block: 4px; }
+.zone { position: absolute; inset: 2px 0 2px auto; width: 29%; border: 1px dashed #89795b; background: #f8f0d9; border-radius: 4px; }
+.board[data-zone="inside"] .zone { background: #dfdfbf; border-color: #627259; }
+#rod { appearance: none; position: relative; display: block; width: 100%; height: 49px; margin: 0; background: transparent; cursor: ew-resize; }
+#rod:focus-visible, .desk button:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+#rod:disabled { cursor: default; }
+#rod::-webkit-slider-runnable-track { height: 3px; background: #9f896575; border-radius: 6px; }
+#rod::-moz-range-track { height: 3px; background: #9f896575; border-radius: 6px; }
+#rod::-webkit-slider-thumb { appearance: none; width: 48px; height: 26px; margin-top: -11px; border: 1px solid #603f2d; border-radius: 14px; background: linear-gradient(90deg, #7b573b 72%, #a83d2d 72%); box-shadow: 0 2px 3px #46341c55; }
+#rod::-moz-range-thumb { width: 46px; height: 24px; border: 1px solid #603f2d; border-radius: 14px; background: linear-gradient(90deg, #7b573b 72%, #a83d2d 72%); box-shadow: 0 2px 3px #46341c55; }
+#rod-status { margin: 0; color: var(--muted); font-size: 12px; }
+.actions { min-height: 46px; }
+.actions button { width: 100%; background: var(--red); border-color: var(--red); }
+.actions button:hover:enabled { background: #7a3020; border-color: #7a3020; }
+.desk details { color: var(--muted); margin: 16px 0 0; }
+.desk #log { color: #f4efdf; }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 17px; }
+  .play { display: flex; flex-direction: column; }
+  .demo { max-width: 690px; }
+  .desk { padding: 17px; }
+}
+@media (max-width: 560px) {
+  .demo { padding-top: 21px; }
+  .masthead { margin-bottom: 15px; }
+  .theatre { padding: 8px 10px 11px; }
+  .scene-art { width: 142%; margin-left: -21%; }
+  .stage-caption { top: 12px; left: 12px; font-size: 14px; writing-mode: horizontal-tb; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .desk button { transition: none; }
+  .desk button:hover:enabled { transform: none; }
+}
