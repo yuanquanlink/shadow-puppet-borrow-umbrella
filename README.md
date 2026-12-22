@@ -1,16 +1,18 @@
-# 互动皮影《借伞》 · Shadow Puppetry Interactive Web Demo
+<div align="center">
 
-[![Stars](https://img.shields.io/github/stars/yuanquanlink/shadow-puppet-borrow-umbrella?style=flat-square&color=f59e0b)](https://github.com/yuanquanlink/shadow-puppet-borrow-umbrella/stargazers) [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE) [![Issues](https://img.shields.io/github/issues/yuanquanlink/shadow-puppet-borrow-umbrella?style=flat-square&color=3b82f6)](https://github.com/yuanquanlink/shadow-puppet-borrow-umbrella/issues) [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-2563eb?style=flat-square)](https://yuanquanlink.github.io/shadow-puppet-borrow-umbrella/)
+# 互动皮影《借伞》 · Shadow Puppetry Web Demo
+
+[![Play Live](https://img.shields.io/badge/▶%20Play%20Live-GitHub%20Pages-e11d48?style=for-the-badge)](https://yuanquanlink.github.io/shadow-puppet-borrow-umbrella/)
+[![Stars](https://img.shields.io/github/stars/yuanquanlink/shadow-puppet-borrow-umbrella?style=for-the-badge&color=f59e0b)](https://github.com/yuanquanlink/shadow-puppet-borrow-umbrella/stargazers)
+[![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge)](LICENSE)
+
+| 撑伞 Hold | 等待 Wait | 行走 Walk | 移动端 Mobile |
+| :---: | :---: | :---: | :---: |
+| ![hold](preview-hold.png) | ![wait](preview-wait.png) | ![walk](preview-walk.png) | ![mobile](preview-mobile.png) |
+
+</div>
 
 > A browser-playable traditional Chinese shadow puppetry interactive experience (*Borrowing an Umbrella*) — exploring cultural heritage through lightweight web storytelling.
-
-**[在线试玩 Live Demo](https://yuanquanlink.github.io/shadow-puppet-borrow-umbrella/)**
-
-## Preview
-
-| Hold | Wait | Walk | Mobile |
-| --- | --- | --- | --- |
-| ![hold](preview-hold.png) | ![wait](preview-wait.png) | ![walk](preview-walk.png) | ![mobile](preview-mobile.png) |
 
 ## Local Preview
 
