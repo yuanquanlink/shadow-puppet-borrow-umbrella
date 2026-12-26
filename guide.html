@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>借伞 · 桌面指引（A4 横向）</title>
+<link rel="icon" href="assets/logo-seal.svg" type="image/svg+xml">
+<style>
+@page { size: A4 landscape; margin: 9mm; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: #16181A;
+  background: #F3EFE6;
+  font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.sheet {
+  max-width: 1060px;
+  margin: 22px auto;
+  background: #F8F5EE url("assets/ink-closeup-paper.webp") center / cover no-repeat;
+  border: 5px double #252826;
+  padding: 22px 30px 20px;
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid #D9D5CA;
+  padding-bottom: 12px;
+}
+.brand-row { display: flex; align-items: center; gap: 12px; }
+h1 {
+  margin: 0;
+  font: 900 32px/1.1 "Songti SC", "STSong", STKaiti, KaiTi, serif;
+  letter-spacing: .04em;
+}
+.lead { margin: 0; font-size: 16px; color: #585A5D; }
+.mat {
+  position: relative;
+  display: grid;
+  grid-template-columns: 42% 58%;
+  align-items: center;
+  min-height: 410px;
+  padding: 18px 8px;
+}
+.start-zone {
+  width: 214px;
+  height: 214px;
+  padding: 18px;
+  margin: auto;
+  border: 3px dashed #131415;
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: rgba(252, 251, 248, .92);
+}
+.start-zone strong {
+  font: 900 34px/1.1 "Songti SC", STKaiti, KaiTi, serif;
+  letter-spacing: .1em;
+}
+.start-zone span { font-size: 14px; color: #585A5D; margin-top: 8px; }
+.arrows {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.targets {
+  display: grid;
+  gap: 28px;
+  padding-left: 72px;
+}
+.target {
+  min-height: 166px;
+  border: 3px solid #B33820;
+  background: rgba(253, 244, 241, .92);
+  display: grid;
+  place-content: center;
+  text-align: center;
+  padding: 16px;
+}
+.target.guide {
+  border-color: #285C50;
+  background: rgba(238, 246, 243, .92);
+}
+.target strong {
+  font: 900 32px/1.1 "Songti SC", STKaiti, KaiTi, serif;
+  letter-spacing: .1em;
+  color: #B33820;
+}
+.target.guide strong { color: #285C50; }
+.target span { font-size: 15px; margin-top: 8px; color: #131415; }
+body.classic .target.guide,
+body.classic .arrow-guide { display: none; }
+body.classic .targets { grid-template-columns: 1fr; }
+body.classic .target.offer { min-height: 248px; }
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  border-top: 1px solid #D9D5CA;
+  padding-top: 12px;
+  font-size: 14px;
+  color: #131415;
+  text-align: center;
+}
+.bar {
+  max-width: 1060px;
+  margin: 0 auto 28px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+button {
+  font: 600 14px/1 system-ui, "Microsoft YaHei", sans-serif;
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid #D9D5CA;
+  background: #FCFBF8;
+  color: #131415;
+  cursor: pointer;
+}
+button.primary { background: #131415; border-color: #131415; color: #FAF9F6; }
+@media print {
+  body { background: #fff; }
+  .sheet { margin: 0; max-width: none; padding: 14px 20px; }
+  .mat { min-height: 140mm; }
+  .bar { display: none; }
+}
+@media (max-width: 720px) {
+  .sheet { margin: 10px; padding: 14px; }
+  .top { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .mat { grid-template-columns: 1fr; gap: 20px; min-height: 0; }
+  .arrows { display: none; }
+  .targets { padding-left: 0; }
+  .steps { grid-template-columns: 1fr; text-align: left; }
+}
+</style>
+</head>
+<body>
+<main class="sheet">
+  <div class="top">
+    <div class="brand-row">
+      <img src="assets/logo-seal.svg" alt="" width="28" height="28">
+      <h1>互动皮影《借伞》 · 桌面指引</h1>
+    </div>
+    <p class="lead">选好一个方向推杆停半秒，影偶动作后再收回起点。</p>
+  </div>
+  <section class="mat" aria-label="桌面分区图">
+    <svg class="arrows" viewBox="0 0 1000 410" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <marker id="ah-offer" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+          <path d="M0 0L10 5L0 10Z" fill="#B33820"/>
+        </marker>
+        <marker id="ah-guide" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+          <path d="M0 0L10 5L0 10Z" fill="#285C50"/>
+        </marker>
+      </defs>
+      <path class="arrow-offer" d="M316 186 C384 150, 412 108, 476 108" fill="none" stroke="#B33820" stroke-width="3.5" stroke-dasharray="10 7" marker-end="url(#ah-offer)"/>
+      <path class="arrow-guide" d="M316 224 C384 262, 412 302, 476 302" fill="none" stroke="#285C50" stroke-width="3.5" stroke-dasharray="10 7" marker-end="url(#ah-guide)"/>
+    </svg>
+    <div class="start-zone">
+      <strong>起点</strong>
+      <span>杆头先停在此处</span>
+    </div>
+    <div class="targets">
+      <div class="target offer">
+        <strong>递伞区</strong>
+        <span>推入停半秒 → 影偶接伞撑伞离场</span>
+      </div>
+      <div class="target guide">
+        <strong>指路区</strong>
+        <span>推入停半秒 → 影偶拱手提灯赴桥</span>
+      </div>
+    </div>
+  </section>
+  <div class="steps">
+    <div>1. 杆头在「起点」停稳，等提示开始</div>
+    <div>2. 推入目标框中央停约半秒（勿停框边）</div>
+    <div>3. 影偶回应后收回起点，点「重来」再玩</div>
+  </div>
+</main>
+<div class="bar">
+  <button type="button" id="toggleMode">切为单区经典版（仅借伞）</button>
+  <button type="button" class="primary" onclick="print()">打印 · A4 横向</button>
+</div>
+<script>
+const btn = document.getElementById('toggleMode');
+btn.onclick = () => {
+  const classic = document.body.classList.toggle('classic');
+  btn.textContent = classic ? '切回双分支版（借伞 + 指路）' : '切为单区经典版（仅借伞）';
+};
+</script>
+</body>
+</html>

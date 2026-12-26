@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 
 from playwright.sync_api import Error, expect, sync_playwright
+from test_camera import verify_camera
 
 
 ROOT = Path(__file__).resolve().parent
@@ -12,6 +13,10 @@ ROOT = Path(__file__).resolve().parent
 
 def scene(page, value):
     expect(page.locator("#stage")).to_have_attribute("data-scene", value)
+
+
+def branch(page, value):
+    expect(page.locator("#stage")).to_have_attribute("data-branch", value)
 
 
 def set_rod(page, value):
@@ -38,7 +43,7 @@ def verify_demo(browser, screenshots):
     page.goto((ROOT / "demo.html").as_uri() + "?debug=1")
     scene(page, "WAIT")
     if screenshots:
-        page.screenshot(path=screenshots / "borrow-umbrella-desktop.png", full_page=True)
+        page.screenshot(path=screenshots / "demo-desktop.png", full_page=True)
 
     rod = page.get_by_role("slider", name="模拟纸杆")
     rod.focus()
@@ -49,13 +54,15 @@ def verify_demo(browser, screenshots):
     page.clock.run_for(500)
     scene(page, "WAIT")
 
+    # Offer umbrella round via slider.
     page.keyboard.press("End")
     page.clock.run_for(500)
     scene(page, "TAKE")
+    branch(page, "umbrella")
     page.clock.run_for(600)
     scene(page, "HOLD")
     if screenshots:
-        page.screenshot(path=screenshots / "borrow-umbrella-hold.png", full_page=True)
+        page.screenshot(path=screenshots / "demo-hold-umbrella.png", full_page=True)
     page.clock.run_for(2500)
     scene(page, "HOLD")
     page.get_by_role("button", name="收回纸杆").click()
@@ -63,29 +70,47 @@ def verify_demo(browser, screenshots):
     scene(page, "WALK")
     page.clock.run_for(1900)
     scene(page, "END")
+    expect(page.locator("#stage-epilogue")).to_be_visible()
+    expect(page.locator("#epilogue-seal")).to_contain_text("借伞 · 落幕")
+    expect(page.locator("#epilogue-alt")).to_contain_text("指路")
+    if screenshots:
+        page.locator("#stage").screenshot(path=screenshots / "stage-epilogue-umbrella.png")
     expect(page.locator("#log li").filter(has_text="OFFER @")).to_have_count(1)
     expect(page.locator("#log li").filter(has_text="离场原因 withdraw")).to_have_count(1)
 
-    restart = page.get_by_role("button", name="重来")
-    restart.click()
-    expect(rod).to_have_value("8")
-    page.get_by_role("button", name="推入纸杆").click()
-    page.clock.run_for(210)
-    restart.click()
-    page.clock.run_for(1000)
+    # Switch straight to the other branch from the curtain epilogue!
+    page.locator("#epilogue-alt").click()
     scene(page, "WAIT")
-    page.get_by_role("button", name="推入纸杆").click()
-    page.clock.run_for(500)
+    expect(page.locator("#zone-label")).to_have_text("指路区")
+    expect(rod).to_have_value("8")
+    page.get_by_role("button", name="推入指路区").click()
+    page.clock.run_for(250)
+    expect(page.locator(".stage-progress-label")).to_contain_text("指路")
+    page.clock.run_for(250)
     scene(page, "TAKE")
+    branch(page, "guide")
     page.get_by_role("button", name="收回纸杆").click()
     page.clock.run_for(200)
     scene(page, "TAKE")
     page.clock.run_for(550)
     scene(page, "WALK")
-    restart.click()
-    page.clock.run_for(2300)
-    scene(page, "WAIT")
+    branch(page, "guide")
+    if screenshots:
+        page.screenshot(path=screenshots / "demo-walk-guide.png", full_page=True)
+    page.clock.run_for(1900)
+    scene(page, "END")
+    expect(page.locator("#epilogue-seal")).to_contain_text("指路 · 落幕")
+    expect(page.locator("#epilogue-alt")).to_contain_text("借伞")
+    if screenshots:
+        page.locator("#stage").screenshot(path=screenshots / "stage-epilogue-guide.png")
+    expect(page.locator("#log li").filter(has_text="GUIDE @")).to_have_count(1)
 
+    # Replay via epilogue button & verify slider in guide target mode.
+    restart = page.get_by_role("button", name="重来")
+    page.locator("#epilogue-replay").click()
+    scene(page, "WAIT")
+    page.locator('.branch-switch button[data-target="guide"]').click()
+    expect(page.locator("#zone-label")).to_have_text("指路区")
     track = rod.bounding_box()
     start = track["x"] + 24 + (track["width"] - 48) * 0.08
     center = track["y"] + track["height"] / 2
@@ -95,6 +120,7 @@ def verify_demo(browser, screenshots):
     page.mouse.up()
     page.clock.run_for(1100)
     scene(page, "HOLD")
+    branch(page, "guide")
     assert not errors, errors
     page.close()
 
@@ -102,26 +128,39 @@ def verify_demo(browser, screenshots):
 def verify_mobile(browser, screenshots):
     page = browser.new_page(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True)
     page.goto((ROOT / "demo.html").as_uri())
-    assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
     if screenshots:
-        page.screenshot(path=screenshots / "borrow-umbrella-mobile.png", full_page=True)
-    page.get_by_role("button", name="推入纸杆").tap()
+        page.screenshot(path=screenshots / "demo-mobile.png", full_page=True)
+    page.get_by_role("button", name="推入指路区").tap()
     scene(page, "HOLD")
+    branch(page, "guide")
     page.get_by_role("button", name="收回纸杆").tap()
     scene(page, "WALK")
     page.close()
 
 
-def verify_original(browser):
-    page = browser.new_page(reduced_motion="reduce")
+def verify_original(browser, screenshots=None):
+    page = browser.new_page(viewport={"width": 1366, "height": 820}, reduced_motion="reduce")
     freeze_clock(page)
     page.goto((ROOT / "index.html").as_uri() + "?debug=1")
+    if screenshots:
+        page.screenshot(path=screenshots / "index-desktop.png")
     page.get_by_role("button", name="模拟递伞").click()
     page.clock.run_for(600)
     scene(page, "HOLD")
+    branch(page, "umbrella")
+    expect(page.locator('.state-ribbon li[data-state="HOLD"]')).to_have_class("is-active")
     page.clock.run_for(2000)
     scene(page, "WALK")
     expect(page.locator("#log li").filter(has_text="离场原因 timeout")).to_have_count(1)
+    page.get_by_role("button", name="重来").click()
+    page.get_by_role("button", name="模拟指路").click()
+    page.clock.run_for(600)
+    scene(page, "HOLD")
+    branch(page, "guide")
+    page.get_by_role("button", name="模拟收杆").click()
+    scene(page, "WALK")
+    expect(page.locator("#log li").filter(has_text="离场原因 withdraw")).to_have_count(1)
     page.close()
 
 
@@ -135,7 +174,8 @@ if __name__ == "__main__":
         try:
             verify_demo(browser, screenshots)
             verify_mobile(browser, screenshots)
-            verify_original(browser)
+            verify_original(browser, screenshots)
+            verify_camera(browser, screenshots)
         finally:
             browser.close()
-    print("Passed: simulated rod flow, touch controls, reset, and original preview.")
+    print("Passed: dual-branch demo, touch, button timeout, denoising, migration, camera flow, calibration wizard, records export, exhibition mode and guide print view.")

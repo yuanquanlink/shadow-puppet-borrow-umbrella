@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>互动皮影《借伞》 · 桌面真机版</title>
+<link rel="icon" href="assets/logo-seal.svg" type="image/svg+xml">
+<link rel="stylesheet" href="refined.css">
+<link rel="stylesheet" href="tabletop.css">
+</head>
+<body data-input="tabletop">
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="brand" href="tabletop.html" aria-label="互动皮影《借伞》首页">
+      <img class="brand-seal" src="assets/logo-seal.svg" alt="" width="28" height="28">
+      <span class="brand-word">借伞</span>
+      <span class="brand-sub">LINKYUAN</span>
+    </a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="tabletop.html" aria-current="page">真机版</a>
+      <a href="demo.html">滑杆版</a>
+      <a href="index.html">按钮版</a>
+      <a href="guide.html" target="_blank">桌面指引 ↗</a>
+    </nav>
+    <div class="nav-right">
+      <span class="round-stats" data-round-stats>已演 0 轮 · 借伞 0 · 指路 0</span>
+      <button type="button" class="util-pill" data-sound-toggle aria-pressed="false">声音：关</button>
+      <button type="button" class="util-pill" data-exhibition-toggle aria-pressed="false">展览模式</button>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <section class="hero-strip">
+    <div class="title-lockup">
+      <h1>互动皮影《借伞》</h1>
+      <span class="seal">皮影</span>
+    </div>
+    <p class="standfirst">用一根带色标的纸杆，决定戏里的行客是接过伞走入雨幕，还是提着灯循你所指赴桥。画面仅在本机处理，不上传、不录像。</p>
+  </section>
+
+  <section class="theatre" aria-label="雨中的皮影舞台">
+    <div class="view-tabs">
+      <div class="view-tab-group" role="tablist" aria-label="舞台视角">
+        <button type="button" class="view-tab" role="tab" data-view-tab="pano" aria-selected="true">舞台全景</button>
+        <button type="button" class="view-tab" role="tab" data-view-tab="closeup" aria-selected="false">纸伞特写</button>
+      </div>
+      <span class="plate-status" id="plate-status">本地识别待机</span>
+    </div>
+
+    <div class="stage" id="stage" data-scene="WAIT" data-branch="" data-view="pano">
+      <div class="stage-pano" data-stage-art></div>
+      <div data-closeup-slot></div>
+      <div class="stage-caption" id="stage-caption">雨还在下，他正等着你。</div>
+      <div class="stage-stamp" id="stage-stamp" aria-hidden="true">借伞</div>
+      <div class="stage-epilogue" id="stage-epilogue" aria-live="polite">
+        <div class="epilogue-inner">
+          <span class="epilogue-seal" id="epilogue-seal">借伞 · 落幕</span>
+          <p class="epilogue-line" id="epilogue-line">雨幕有尽，赠伞之情留心间。</p>
+          <p class="epilogue-note" id="epilogue-note">这一次，你替他撑起了归途。</p>
+          <div class="epilogue-actions">
+            <button type="button" class="btn-ink" id="epilogue-replay">再演一轮 <span aria-hidden="true">→</span></button>
+            <button type="button" class="text-link" id="epilogue-alt" data-alt-branch="guide">换试「指路」</button>
+          </div>
+        </div>
+      </div>
+      <p class="stage-progress-label" aria-hidden="true"></p>
+      <div class="stage-progress" aria-hidden="true"><div class="stage-progress-fill"></div></div>
+    </div>
+
+    <div class="stage-controls">
+      <div class="stage-copy">
+        <p id="prompt" aria-live="polite"></p>
+        <p id="signal" role="status">画面仅在本机处理，不上传、不录像。</p>
+      </div>
+      <div class="stage-actions">
+        <button id="camera" class="btn-ink" type="button">开启摄像头 <span aria-hidden="true">→</span></button>
+        <button id="reset" type="button">重来</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="sub-actions">
+    <button id="setup" type="button" aria-controls="debug" aria-expanded="false">机位校准与验收</button>
+    <div class="buttons">
+      <button id="offer" class="vermil-btn" type="button">模拟递伞</button>
+      <button id="guide" class="guide-btn" type="button">模拟指路</button>
+      <button id="withdraw" type="button">模拟收杆</button>
+    </div>
+  </div>
+
+  <ol class="state-ribbon" aria-label="舞台状态机">
+    <li data-state="WAIT" class="is-active"><code>WAIT</code><span>等候</span></li>
+    <li data-state="TAKE"><code>TAKE</code><span>接应</span></li>
+    <li data-state="HOLD"><code>HOLD</code><span>接稳</span></li>
+    <li data-state="WALK"><code>WALK</code><span>离场</span></li>
+    <li data-state="END"><code>END</code><span>落幕</span></li>
+  </ol>
+  <p class="kbd-hint">快捷键：<kbd>V</kbd> 切换全景/纸伞特写 · <kbd>M</kbd> 开关声音 · <kbd>F</kbd> 展览模式 · <kbd>Space</kbd> 重来</p>
+
+  <section id="debug" hidden>
+    <ol class="wizard" aria-label="校准步骤">
+      <li data-wizard="camera">开启并选择机位</li>
+      <li data-wizard="color">取色或选胶带预设</li>
+      <li data-wizard="box">框选递伞区与指路区</li>
+      <li data-wizard="armed">杆头回起点归位</li>
+    </ol>
+
+    <div class="workbench">
+      <div class="preview-col">
+        <div class="toolbar" role="group" aria-label="画面工具">
+          <button type="button" data-tool="offer" aria-pressed="true">框选递伞区</button>
+          <button type="button" data-tool="guide" aria-pressed="false">框选指路区</button>
+          <button type="button" data-tool="pick" aria-pressed="false">单击取色</button>
+          <button type="button" id="suggestArea">按实测设面积</button>
+        </div>
+        <video muted playsinline hidden></video>
+        <canvas id="preview" width="320" height="240" aria-label="俯拍预览，可拖拽框选递伞区或指路区，或单击杆头取色"></canvas>
+        <p id="metrics">等待摄像头画面</p>
+        <p class="hint">橙框为递伞区，青框为指路区，黄虚线之间为缓冲带。粉色为去噪后的命中像素，十字为平滑中心。</p>
+      </div>
+
+      <div class="params-col">
+        <div class="col-head">
+          <h2>校准机位与识别</h2>
+          <button type="button" id="copyParams">复制参数表</button>
+        </div>
+        <label class="cam-row">
+          摄像头设备
+          <select id="cameraSelect"><option value="">默认摄像头</option></select>
+        </label>
+        <div class="checks">
+          <label><input type="checkbox" id="flipX"> 水平翻转</label>
+          <label><input type="checkbox" id="flipY"> 垂直翻转</label>
+          <label><input type="checkbox" id="guideEnabled"> 启用指路区</label>
+          <label><input type="checkbox" id="denoise"> 3×3 去噪</label>
+        </div>
+        <div class="presets" role="group" aria-label="胶带颜色预设">
+          <span>色标预设：</span>
+          <button type="button" data-preset="red">哑光正红</button>
+          <button type="button" data-preset="cyan">青蓝胶带</button>
+          <button type="button" data-preset="green">翠绿胶带</button>
+          <button type="button" data-preset="yellow">亮黄胶带</button>
+        </div>
+        <div id="fields"></div>
+        <div class="params-foot">
+          <button type="button" id="defaults">恢复默认参数</button>
+          <span id="saved" role="status"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="acceptance">
+      <div class="col-head">
+        <h2>现场验收记录（<span id="recordCount">0</span> 条）</h2>
+        <div class="buttons">
+          <button type="button" id="exportCsv">导出 CSV</button>
+          <button type="button" id="exportJson">导出 JSON</button>
+          <button type="button" id="clearRecords">清空记录</button>
+        </div>
+      </div>
+      <div class="marker-bar">
+        <input type="text" id="markNote" placeholder="可选备注（如光照变化、盲测原话）" aria-label="验收备注">
+        <button type="button" data-mark="快掠">标为快掠</button>
+        <button type="button" data-mark="遮挡">标为遮挡</button>
+        <button type="button" data-mark="框边">标为框边</button>
+        <button type="button" data-mark="盲测">标为盲测</button>
+      </div>
+      <div class="table-wrap">
+        <table class="records-table">
+          <thead>
+            <tr><th>轮次</th><th>标记</th><th>分支</th><th>来源</th><th>结果</th><th>备注</th></tr>
+          </thead>
+          <tbody id="recordBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <h2>事件日志 · <span id="status"></span></h2>
+    <ol id="log"></ol>
+  </section>
+
+  <section class="project-facts" aria-label="交互说明与边界">
+    <div class="project-fact"><span>怎么玩</span><p>杆头先在起点停稳，再推入「递伞区」或「指路区」停约半秒（底边金线显示停留进度）。影偶回应后收回起点，点「重来」开启下一轮。</p></div>
+    <div class="project-fact"><span>两条分支</span><p>递伞区触发影偶伸手接伞、撑伞走入雨幕；指路区触发影偶抬头致谢、提灯朝远桥路标离开。切换上方「纸伞特写」也可直接向右拖伞体验。</p></div>
+    <div class="project-fact"><span>防误触边界</span><p>支持 3×3 开运算去噪、质心防抖平滑、框边缓冲带、遮挡暂停和重来双框归位锁；「看不见」绝不等于「已收杆」。</p></div>
+    <div class="project-fact"><span>离线与隐私</span><p>零外部依赖，视频帧与验收记录全部保留在本机浏览器内存与 localStorage，不上传、不录像。</p></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <span>受衡山影子戏「搭桥戏」启发的原创互动 · 互动皮影《借伞》V2</span>
+  <nav aria-label="页脚链接">
+    <a href="guide.html" target="_blank">打印 A4 桌面指引 ↗</a>
+    <a href="demo.html">滑杆体验</a>
+    <a href="index.html">按钮小样</a>
+  </nav>
+</footer>
+
+<script src="stage-art.js"></script>
+<script src="audio.js"></script>
+<script src="stage.js"></script>
+<script src="calibration.js"></script>
+<script src="tracker.js"></script>
+</body>
+</html>
